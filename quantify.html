@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>量化万物 — DocAI Lab</title>
+    <style>
+        :root { --primary:#2563eb; --text:#1e293b; --text-light:#64748b; --bg-alt:#f8fafc; --accent:#06b6d4; }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:-apple-system,'Segoe UI',sans-serif; color:var(--text); line-height:1.8; }
+        nav { padding:1rem 2rem; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; background:rgba(255,255,255,0.95); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); position:sticky; top:0; z-index:100; }
+        nav .logo { font-size:1.25rem; font-weight:700; color:var(--primary); text-decoration:none; }
+        nav .logo span { color:var(--accent); }
+        nav ul { list-style:none; display:flex; gap:2rem; align-items:center; }
+        nav a { text-decoration:none; color:var(--text-light); font-size:0.9rem; }
+        nav a:hover { color:var(--primary); }
+        .lang-btn { padding:0.2rem 0.6rem; border:1px solid #e2e8f0; border-radius:4px; font-size:0.8rem; cursor:pointer; background:transparent; color:var(--text-light); }
+        .lang-btn.active { background:var(--primary); color:white; border-color:var(--primary); }
+        .hero { padding:6rem 2rem; text-align:center; background:linear-gradient(135deg,#0f172a 0%,#1a1a3e 50%,#0f172a 100%); position:relative; overflow:hidden; color:white; }
+        .hero::before { content:''; position:absolute; top:0; left:0; right:0; bottom:0; background:url('assets/data-network.jpg') center/cover no-repeat; opacity:0.12; z-index:0; }
+        .hero::after { content:''; position:absolute; top:0; left:0; right:0; bottom:0; background:radial-gradient(circle at 40% 40%,rgba(6,182,212,0.12) 0%,transparent 60%),radial-gradient(circle at 70% 60%,rgba(139,92,246,0.1) 0%,transparent 60%); z-index:1; }
+        .hero > * { position:relative; z-index:2; }
+        .hero h1 { font-size:2.5rem; font-weight:800; margin-bottom:1rem; color:white; }
+        .hero .highlight { color:var(--accent); }
+        .hero .subtitle { font-size:1rem; color:rgba(255,255,255,0.85); max-width:750px; margin:0 auto; line-height:2; }
+        .particles { position:absolute; top:0; left:0; right:0; bottom:0; z-index:1; pointer-events:none; }
+        .particle { position:absolute; width:3px; height:3px; background:rgba(6,182,212,0.3); border-radius:50%; animation:qfloat linear infinite; }
+        @keyframes qfloat { 0% { transform:translateY(100vh) scale(0); opacity:0; } 10% { opacity:1; } 90% { opacity:1; } 100% { transform:translateY(-10vh) scale(1); opacity:0; } }
+        .section { padding:4rem 2rem; max-width:960px; margin:0 auto; }
+        .intro { font-size:1rem; color:var(--text-light); max-width:700px; margin:0 auto 3rem; text-align:center; line-height:2; }
+        .category-header { display:flex; align-items:center; gap:0.8rem; margin:3rem 0 1.5rem; }
+        .category-header .emoji { font-size:1.5rem; }
+        .category-header h3 { font-size:1.2rem; color:var(--primary); margin:0; }
+        .category-desc { color:var(--text-light); font-size:0.9rem; margin-bottom:1.5rem; padding-left:2.3rem; }
+        table { width:100%; border-collapse:collapse; margin-bottom:2.5rem; }
+        th { background:#0f172a; color:white; padding:0.7rem 1rem; text-align:left; font-size:0.85rem; }
+        td { padding:0.6rem 1rem; border-bottom:1px solid #e2e8f0; font-size:0.9rem; }
+        td:first-child { font-weight:600; white-space:nowrap; color:var(--primary); }
+        td:last-child { color:var(--text-light); }
+        tr:nth-child(even) { background:var(--bg-alt); }
+        tr:hover { background:#eff6ff; transition:background 0.2s; }
+        .philosophy { padding:4rem 2rem; background:linear-gradient(135deg,#0f172a 0%,#1a1a3e 100%); text-align:center; color:white; }
+        .philosophy h2 { font-size:1.6rem; margin-bottom:2rem; color:white; }
+        .philosophy-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; max-width:800px; margin:0 auto; }
+        .philosophy-card { background:rgba(255,255,255,0.08); padding:1.5rem; border-radius:10px; border:1px solid rgba(255,255,255,0.1); transition:transform 0.3s,background 0.3s; }
+        .philosophy-card:hover { transform:translateY(-4px); background:rgba(255,255,255,0.12); }
+        .philosophy-card .emoji { font-size:1.8rem; margin-bottom:0.8rem; }
+        .philosophy-card h4 { font-size:1rem; margin-bottom:0.5rem; color:var(--accent); }
+        .philosophy-card p { font-size:0.85rem; color:rgba(255,255,255,0.7); }
+        .summary { padding:4rem 2rem; text-align:center; max-width:700px; margin:0 auto; }
+        .summary h2 { font-size:1.6rem; margin-bottom:1.5rem; }
+        .summary p { font-size:1rem; color:var(--text-light); line-height:2; }
+        .summary .formula { font-size:1.1rem; font-weight:700; color:white; margin:2rem 0; padding:1.2rem; background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 100%); border-radius:12px; }
+        footer { padding:2rem; text-align:center; color:var(--text-light); font-size:0.8rem; border-top:1px solid #e2e8f0; }
+        @media (max-width:768px) { .hero h1{font-size:1.8rem;} table{font-size:0.8rem;} td,th{padding:0.5rem 0.6rem;} }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html" class="logo">Doc<span>AI</span> Lab</a>
+    <ul>
+        <li><a href="index.html" data-zh="首页" data-en="Home">首页</a></li>
+        <li><a href="#science" data-zh="理科" data-en="Science">理科</a></li>
+        <li><a href="#engineering" data-zh="工科" data-en="Engineering">工科</a></li>
+        <li><a href="#cross" data-zh="交叉" data-en="Interdisciplinary">交叉</a></li>
+        <li><button class="lang-btn active" onclick="switchLang('zh')">中文</button><button class="lang-btn" onclick="switchLang('en')">EN</button></li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <div class="particles" id="qparticles"></div>
+    <h1 id="hero-title">量化<span class="highlight">万物</span></h1>
+    <p class="subtitle" id="hero-sub">把世界翻译成数字，然后用数学语言描述规律。当一切皆可量化，真相便不再依赖信仰。</p>
+</section>
+
+<section class="section">
+    <p class="intro" id="intro-text"></p>
+
+    <div class="category-header" id="science"><span class="emoji">🔬</span><h3 id="sci-title">理科 — 量化理解自然</h3></div>
+    <p class="category-desc" id="sci-desc">自然科学的核心目标是用数学语言精确描述自然界的规律和现象。</p>
+    <table id="sci-table"></table>
+
+    <div class="category-header" id="engineering"><span class="emoji">⚙️</span><h3 id="eng-title">工科 — 量化改造世界</h3></div>
+    <p class="category-desc" id="eng-desc">工程学科用量化方法设计、优化和控制系统，将科学理论转化为可执行的解决方案。</p>
+    <table id="eng-table"></table>
+
+    <div class="category-header" id="cross"><span class="emoji">∞</span><h3 id="cross-title">交叉学科 — 量化连接一切</h3></div>
+    <p class="category-desc" id="cross-desc">当量化思维跨越学科边界，全新的研究领域便在交汇处诞生。这些领域正在重新定义人类认知的边界。</p>
+    <table id="cross-table"></table>
+</section>
+
+<section class="philosophy">
+    <h2 id="phil-title">量化思维的本质</h2>
+    <div class="philosophy-grid" id="phil-grid"></div>
+</section>
+
+<section class="summary">
+    <h2 id="sum-title">一句话</h2>
+    <div class="formula" id="sum-formula">理科 = 量化理解自然 | 工科 = 量化改造世界 | 交叉 = 量化连接一切</div>
+    <p id="sum-text"></p>
+</section>
+
+<footer><p id="footer-text">© 2026 DocAI Lab — 以技术为器，以善意为心</p></footer>
+
+<script>
+const DATA = {
+zh: {
+    title:'量化万物 — DocAI Lab',
+    heroH:'量化<span class="highlight">万物</span>',
+    heroSub:'把世界翻译成数字，然后用数学语言描述规律。当一切皆可量化，真相便不再依赖信仰。',
+    intro:'<strong>量化（Quantification）</strong>是为事物赋予数值的过程，使其能够被测量、分析和比较。<br>所有科学和工程的本质，都是<strong>观察现象 → 提取变量 → 建立模型 → 验证预测</strong>。<br>这就是量化思维 — 一种超越学科边界的通用认知方式。',
+    sciTitle:'理科 — 量化理解自然',
+    sciDesc:'自然科学的核心目标是用数学语言精确描述自然界的规律和现象。',
+    sciTH:['学科','量化对象','核心方法'],
+    sciData:[
+        ['物理学','力、能量、时间、空间','微积分、概率论、变分法'],
+        ['化学','分子结构、反应速率、浓度','统计力学、量子化学计算'],
+        ['生物学','基因表达、蛋白结构、种群动态','生物统计、生物信息学'],
+        ['数学','一切（数学是量化的语言本身）','公理化、建模、抽象'],
+        ['统计学','不确定性、分布、相关性','概率论、假设检验、贝叶斯推断'],
+        ['天文学','星体运动、宇宙膨胀、暗物质','光谱分析、引力波数据处理'],
+        ['地质学','地层年龄、地震频率、矿物分布','放射性定年、GIS空间分析'],
+        ['生态学','物种多样性、生态平衡、碳循环','种群模型、遥感数据']
+    ],
+    engTitle:'工科 — 量化改造世界',
+    engDesc:'工程学科用量化方法设计、优化和控制系统，将科学理论转化为可执行的解决方案。',
+    engTH:['学科','量化对象','核心方法'],
+    engData:[
+        ['计算机科学','算法复杂度、数据流、信息量','信息论、复杂度分析'],
+        ['电子工程','电压、频率、信号','傅里叶变换、数字滤波'],
+        ['机械工程','应力、热传导、流体力学','有限元分析、CFD'],
+        ['土木工程','结构载荷、材料强度','概率安全分析、BIM'],
+        ['航空航天','轨道、推力、气动特性','多体动力学、最优控制'],
+        ['材料科学','晶体结构、疲劳寿命','分子动力学模拟'],
+        ['生物医学工程','医学影像信号、生理参数','图像处理、信号处理'],
+        ['环境工程','污染浓度、碳排放、水质','生命周期评估、环境监测']
+    ],
+    crossTitle:'交叉学科 — 量化连接一切',
+    crossDesc:'当量化思维跨越学科边界，全新的研究领域便在交汇处诞生。这些领域正在重新定义人类认知的边界。',
+    crossTH:['学科','量化对象','为什么前沿'],
+    crossData:[
+        ['生物信息学','基因组、转录组、蛋白组','生命从定性描述走向定量预测'],
+        ['量化金融','价格、波动率、风险','用数学模型捕捉市场规律'],
+        ['计算神经科学','神经信号、脑区连接','尝试量化"意识"本身'],
+        ['计算社会科学','人类行为、社交网络','用数据理解"群体"的规律'],
+        ['数字人文','文本、历史、语言','量化"文化"的传播与演变'],
+        ['精准医学','个体基因+环境+生活方式','为每个患者量化最优治疗'],
+        ['气候科学','温度、CO₂、冰盖、洋流','量化地球系统的未来'],
+        ['体育分析','运动员表现、战术效率','Moneyball — 用数据赢得比赛']
+    ],
+    philTitle:'量化思维的本质',
+    phil:[
+        {e:'📏',t:'可测量性',d:'任何事物都可以找到某种度量方式。即使无法直接测量，也可以找到代理变量（proxy）间接量化。'},
+        {e:'🔗',t:'可建模性',d:'量化之后的变量之间可以建立数学关系，形成预测模型。模型不需要完美，只需要比直觉更准确。'},
+        {e:'✅',t:'可验证性',d:'量化预测可以被数据检验。这就是科学与非科学的根本区别 — 可证伪性（falsifiability）。'},
+        {e:'🔄',t:'可迭代性',d:'量化方法可以不断修正。数据越多，模型越精确，预测越准确 — 这是一个永不停歇的优化循环。'}
+    ],
+    sumTitle:'一句话',
+    sumFormula:'理科 = 量化理解自然 &nbsp;|&nbsp; 工科 = 量化改造世界 &nbsp;|&nbsp; 交叉 = 量化连接一切',
+    sumText:'量化不是某个专业的专利，是一种<strong>思维方式</strong>。<br>交易只是入口，万物才是终点。<br><br>当我们用数据的眼睛看世界，<br>传统智慧可以被检验，<br>直觉判断可以被增强，<br>未知的规律可以被发现。',
+    footer:'© 2026 DocAI Lab — 以技术为器，以善意为心'
+},
+en: {
+    title:'Quantifying Everything — DocAI Lab',
+    heroH:'Quantifying <span class="highlight">Everything</span>',
+    heroSub:'Translating the world into numbers, then describing its patterns in mathematics. When everything can be quantified, truth no longer depends on belief.',
+    intro:'<strong>Quantification</strong> is the process of assigning numerical values to things, making them measurable, analyzable, and comparable.<br>The essence of all science and engineering is: <strong>Observe phenomena → Extract variables → Build models → Verify predictions</strong>.<br>This is quantitative thinking — a universal cognitive approach that transcends disciplinary boundaries.',
+    sciTitle:'Natural Sciences — Quantifying to Understand Nature',
+    sciDesc:'The core goal of natural sciences is to precisely describe the laws and phenomena of nature using mathematical language.',
+    sciTH:['Discipline','What is Quantified','Core Methods'],
+    sciData:[
+        ['Physics','Force, energy, time, space','Calculus, probability, variational methods'],
+        ['Chemistry','Molecular structure, reaction rates','Statistical mechanics, quantum chemistry'],
+        ['Biology','Gene expression, protein structure','Biostatistics, bioinformatics'],
+        ['Mathematics','Everything (the language of quantification itself)','Axiomatization, modeling, abstraction'],
+        ['Statistics','Uncertainty, distributions, correlations','Probability, hypothesis testing, Bayesian inference'],
+        ['Astronomy','Stellar motion, cosmic expansion','Spectral analysis, gravitational wave data'],
+        ['Geology','Stratigraphic age, seismic frequency','Radiometric dating, GIS spatial analysis'],
+        ['Ecology','Biodiversity, carbon cycle','Population models, remote sensing']
+    ],
+    engTitle:'Engineering — Quantifying to Transform the World',
+    engDesc:'Engineering uses quantitative methods to design, optimize, and control systems, translating scientific theory into executable solutions.',
+    engTH:['Discipline','What is Quantified','Core Methods'],
+    engData:[
+        ['Computer Science','Algorithm complexity, data flow','Information theory, complexity analysis'],
+        ['Electrical Eng.','Voltage, frequency, signals','Fourier transform, digital filtering'],
+        ['Mechanical Eng.','Stress, heat transfer, fluid dynamics','Finite element analysis, CFD'],
+        ['Civil Engineering','Structural loads, material strength','Probabilistic safety analysis, BIM'],
+        ['Aerospace','Orbits, thrust, aerodynamics','Multi-body dynamics, optimal control'],
+        ['Materials Science','Crystal structure, fatigue life','Molecular dynamics simulation'],
+        ['Biomedical Eng.','Medical imaging, physiological params','Image processing, signal processing'],
+        ['Environmental Eng.','Pollution, carbon emissions, water quality','Life cycle assessment, monitoring']
+    ],
+    crossTitle:'Interdisciplinary — Quantifying to Connect Everything',
+    crossDesc:'When quantitative thinking crosses disciplinary boundaries, entirely new research fields are born at the intersection. These fields are redefining the boundaries of human cognition.',
+    crossTH:['Discipline','What is Quantified','Why It\'s Cutting-Edge'],
+    crossData:[
+        ['Bioinformatics','Genomes, transcriptomes, proteomes','Life moves from qualitative to predictive'],
+        ['Quantitative Finance','Price, volatility, risk','Mathematical models capturing market patterns'],
+        ['Computational Neuroscience','Neural signals, brain connectivity','Attempting to quantify "consciousness"'],
+        ['Computational Social Sci.','Human behavior, social networks','Data-driven understanding of "groups"'],
+        ['Digital Humanities','Text, history, language','Quantifying the spread of "culture"'],
+        ['Precision Medicine','Genes + environment + lifestyle','Quantifying optimal treatment per patient'],
+        ['Climate Science','Temperature, CO₂, ice sheets','Quantifying the future of Earth\'s systems'],
+        ['Sports Analytics','Athlete performance, tactical efficiency','Moneyball — winning with data']
+    ],
+    philTitle:'The Essence of Quantitative Thinking',
+    phil:[
+        {e:'📏',t:'Measurability',d:'Everything can find some form of measurement. Even when direct measurement is impossible, proxy variables can indirectly quantify it.'},
+        {e:'🔗',t:'Modelability',d:'Quantified variables can form mathematical relationships into predictive models. Models need not be perfect — just more accurate than intuition.'},
+        {e:'✅',t:'Verifiability',d:'Quantitative predictions can be tested with data. This is the fundamental difference between science and non-science — falsifiability.'},
+        {e:'🔄',t:'Iterability',d:'Quantitative methods can be continuously refined. More data → more precise models → more accurate predictions — a never-ending optimization loop.'}
+    ],
+    sumTitle:'In One Sentence',
+    sumFormula:'Science = Quantify to Understand &nbsp;|&nbsp; Engineering = Quantify to Transform &nbsp;|&nbsp; Interdisciplinary = Quantify to Connect',
+    sumText:'Quantification is not the patent of any one discipline — it\'s a <strong>way of thinking</strong>.<br>Trading is just the entry point; everything is the destination.<br><br>When we see the world through data\'s eyes,<br>traditional wisdom can be tested,<br>intuitive judgments can be enhanced,<br>and unknown patterns can be discovered.',
+    footer:'© 2026 DocAI Lab — Tech as tool, kindness as compass'
+}
+};
+
+function buildTable(id, th, data) {
+    const el = document.getElementById(id);
+    let html = '<thead><tr>';
+    th.forEach(h => html += '<th>'+h+'</th>');
+    html += '</tr></thead><tbody>';
+    data.forEach(row => {
+        html += '<tr>';
+        row.forEach((cell,i) => html += '<td'+(i===0?'':'')+'>'+cell+'</td>');
+        html += '</tr>';
+    });
+    html += '</tbody>';
+    el.innerHTML = html;
+}
+
+function buildPhilGrid(data) {
+    const el = document.getElementById('phil-grid');
+    let html = '';
+    data.forEach(c => {
+        html += '<div class="philosophy-card"><div class="emoji">'+c.e+'</div><h4>'+c.t+'</h4><p>'+c.d+'</p></div>';
+    });
+    el.innerHTML = html;
+}
+
+function switchLang(lang) {
+    const d = DATA[lang];
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    document.querySelector(`.lang-btn[onclick*="'${lang}'"]`).classList.add('active');
+    document.documentElement.lang = lang==='zh'?'zh-CN':'en';
+    document.title = d.title;
+    document.getElementById('hero-title').innerHTML = d.heroH;
+    document.getElementById('hero-sub').textContent = d.heroSub;
+    document.getElementById('intro-text').innerHTML = d.intro;
+    document.getElementById('sci-title').textContent = d.sciTitle;
+    document.getElementById('sci-desc').textContent = d.sciDesc;
+    buildTable('sci-table', d.sciTH, d.sciData);
+    document.getElementById('eng-title').textContent = d.engTitle;
+    document.getElementById('eng-desc').textContent = d.engDesc;
+    buildTable('eng-table', d.engTH, d.engData);
+    document.getElementById('cross-title').textContent = d.crossTitle;
+    document.getElementById('cross-desc').textContent = d.crossDesc;
+    buildTable('cross-table', d.crossTH, d.crossData);
+    document.getElementById('phil-title').textContent = d.philTitle;
+    buildPhilGrid(d.phil);
+    document.getElementById('sum-title').textContent = d.sumTitle;
+    document.getElementById('sum-formula').innerHTML = d.sumFormula;
+    document.getElementById('sum-text').innerHTML = d.sumText;
+    document.getElementById('footer-text').textContent = d.footer;
+    // nav
+    document.querySelectorAll('nav a[data-zh]').forEach(a => { a.textContent = a.dataset[lang]; });
+}
+
+// Init with Chinese
+switchLang('zh');
+
+// Particles
+(function(){
+    const c=document.getElementById('qparticles');
+    if(!c)return;
+    for(let i=0;i<25;i++){
+        const p=document.createElement('div');
+        p.className='particle';
+        p.style.left=Math.random()*100+'%';
+        p.style.animationDuration=(6+Math.random()*10)+'s';
+        p.style.animationDelay=Math.random()*10+'s';
+        p.style.width=p.style.height=(2+Math.random()*3)+'px';
+        c.appendChild(p);
+    }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocAI Lab — 重新定义AI时代的医生</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --bg: #ffffff;
+            --bg-alt: #f8fafc;
+            --accent: #06b6d4;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, 'Segoe UI', sans-serif; color: var(--text); line-height: 1.6; }
+        
+        /* Nav */
+        nav { padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 100; }
+        nav .logo { font-size: 1.25rem; font-weight: 700; color: var(--primary); }
+        nav .logo span { color: var(--accent); }
+        nav ul { list-style: none; display: flex; gap: 2rem; }
+        nav a { text-decoration: none; color: var(--text-light); font-size: 0.9rem; }
+        nav a:hover { color: var(--primary); }
+        .lang-switch { display: flex; gap: 0.3rem; margin-left: 1rem; }
+        .lang-btn { padding: 0.2rem 0.6rem; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 0.8rem; cursor: pointer; background: transparent; color: var(--text-light); }
+        .lang-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+        /* Hero */
+        .hero { padding: 8rem 2rem; text-align: center; background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0f172a 100%); position: relative; overflow: hidden; color: white; }
+        .hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('assets/hero-bg.jpg') center/cover no-repeat; opacity: 0.15; z-index: 0; }
+        .hero::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(circle at 30% 50%, rgba(6,182,212,0.15) 0%, transparent 50%), radial-gradient(circle at 70% 50%, rgba(37,99,235,0.15) 0%, transparent 50%); z-index: 1; }
+        .hero > * { position: relative; z-index: 2; }
+        .hero h1 { font-size: 2.8rem; font-weight: 800; margin-bottom: 1.5rem; color: white; }
+        .hero h1 .highlight { color: var(--accent); }
+        .hero .subtitle { font-size: 1.05rem; color: rgba(255,255,255,0.85); max-width: 750px; margin: 0 auto 1rem; }
+        .hero .subtitle-en { font-size: 0.9rem; color: rgba(255,255,255,0.6); font-style: italic; max-width: 700px; margin: 0 auto 2.5rem; }
+        .hero .cta-btn { background: var(--accent); color: #0f172a; }
+        .hero .cta-btn:hover { background: #22d3ee; }
+        .hero .cta-btn.secondary { background: transparent; border-color: rgba(255,255,255,0.4); color: white; }
+        .hero .cta-btn.secondary:hover { background: rgba(255,255,255,0.1); border-color: white; color: white; }
+        .particles { position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 1; pointer-events: none; }
+        .particle { position: absolute; width: 3px; height: 3px; background: rgba(6,182,212,0.4); border-radius: 50%; animation: float linear infinite; }
+        @keyframes float { 0% { transform: translateY(100vh) scale(0); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(-10vh) scale(1); opacity: 0; } }
+        .cta-btn { display: inline-block; padding: 0.8rem 2rem; background: var(--primary); color: white; border-radius: 8px; text-decoration: none; font-weight: 600; transition: background 0.2s; }
+        .cta-btn:hover { background: var(--primary-dark); }
+        .cta-btn.secondary { background: transparent; border: 2px solid var(--primary); color: var(--primary); margin-left: 1rem; }
+        .cta-btn.secondary:hover { background: var(--primary); color: white; }
+
+        /* About */
+        .about { padding: 5rem 2rem; max-width: 900px; margin: 0 auto; }
+        .about h2 { font-size: 1.8rem; margin-bottom: 1.5rem; text-align: center; }
+        .about .profile { display: flex; gap: 2rem; align-items: flex-start; margin-bottom: 2rem; }
+        .about .avatar { width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(135deg, #0f172a, var(--accent)); display: flex; align-items: center; justify-content: center; color: white; font-size: 2.5rem; font-weight: 700; flex-shrink: 0; box-shadow: 0 8px 32px rgba(6,182,212,0.3); }
+        .about .bio { font-size: 0.95rem; color: var(--text-light); }
+        .about .bio strong { color: var(--text); }
+
+        /* Pillars */
+        .pillars { padding: 5rem 2rem; background: var(--bg-alt); }
+        .pillars h2 { font-size: 1.8rem; margin-bottom: 3rem; text-align: center; }
+        .pillar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto; }
+        .pillar-card { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .pillar-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(37,99,235,0.15); }
+        .pillar-card .icon { font-size: 2rem; margin-bottom: 1rem; }
+        .pillar-card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+        .pillar-card p { font-size: 0.9rem; color: var(--text-light); }
+
+        /* Values */
+        .values { padding: 5rem 4rem; max-width: 900px; margin: 0 auto; text-align: center; }
+        .values h2 { font-size: 1.8rem; margin-bottom: 2rem; }
+        .value-list { text-align: left; max-width: 600px; margin: 0 auto; }
+        .value-item { padding: 1.5rem 0; border-bottom: 1px solid #e2e8f0; }
+        .value-item:last-child { border-bottom: none; }
+        .value-item h3 { font-size: 1rem; color: var(--primary); margin-bottom: 0.3rem; }
+        .value-item p { font-size: 0.9rem; color: var(--text-light); }
+
+        /* CTA Section */
+        .cta-section { padding: 5rem 2rem; text-align: center; background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%); color: white; position: relative; overflow: hidden; }
+        .cta-section::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(circle at 50% 50%, rgba(6,182,212,0.1) 0%, transparent 70%); }
+        .cta-section > * { position: relative; z-index: 1; }
+        .cta-section h2 { font-size: 1.8rem; margin-bottom: 1rem; }
+        .cta-section p { font-size: 1rem; opacity: 0.9; margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+        .cta-section .cta-btn { background: white; color: var(--primary); }
+        .cta-section .cta-btn:hover { background: #f1f5f9; }
+
+        /* Footer */
+        footer { padding: 2rem; text-align: center; color: var(--text-light); font-size: 0.8rem; border-top: 1px solid #e2e8f0; }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.8rem; }
+            .about .profile { flex-direction: column; align-items: center; text-align: center; }
+            nav ul { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">Doc<span>AI</span> Lab</div>
+    <ul>
+        <li><a href="#about">关于</a></li>
+        <li><a href="#pillars">方向</a></li>
+        <li><a href="#values">理念</a></li>
+        <li><a href="#contact">加入</a></li>
+        <li class="lang-switch">
+            <button class="lang-btn active" onclick="switchLang('zh')">中文</button>
+            <button class="lang-btn" onclick="switchLang('en')">EN</button>
+        </li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <div class="particles" id="particles"></div>
+    <h1>重新定义 <span class="highlight">AI时代</span> 的医生</h1>
+    <p class="subtitle">让每一位医疗工作者用AI放大自己的独特价值，从手术台到数据、从临床到创造。</p>
+    <p class="subtitle-en">Redefining what doctors can do in the age of AI — empowering every healthcare professional to amplify their unique value.</p>
+    <a href="#contact" class="cta-btn">加入社区</a>
+    <a href="#pillars" class="cta-btn secondary">了解更多</a>
+</section>
+
+<section class="about" id="about">
+    <h2>关于创始人</h2>
+    <div class="profile">
+        <div class="avatar">A</div>
+        <div class="bio">
+            <strong>Andrea Chan, MD</strong><br>
+            医学博士<br><br>
+            从手术台走向数据科学：专注于<strong>多组学数据分析</strong>、<strong>医疗AI应用</strong>和<strong>临床研究方法论</strong>。<br><br>
+            亲历从传统医学到AI时代的完整转型路径 — 不是转行，是<strong>扩展医生这个身份的边界</strong>。<br><br>
+            <em>Doctor of Medicine → Multi-omics Researcher → AI × Healthcare Explorer</em>
+        </div>
+    </div>
+</section>
+
+<section class="pillars" id="pillars">
+    <h2>五大方向</h2>
+    <div class="pillar-grid">
+        <div class="pillar-card">
+            <div class="icon">🔬</div>
+            <h3>医学科研AI工具化</h3>
+            <p>把多组学数据分析、文献综述、统计分析的流程AI化，让研究者10倍速产出科研成果。</p>
+            <p style="margin-top:0.5rem;font-size:0.8rem;color:#94a3b8;">AI-powered multi-omics analysis & literature synthesis</p>
+        </div>
+        <div class="pillar-card">
+            <div class="icon">🏥</div>
+            <h3>基层医疗AI赋能</h3>
+            <p>把三甲医院的AI诊断能力，用最简单的方式给到基层医院和乡镇卫生院。</p>
+            <p style="margin-top:0.5rem;font-size:0.8rem;color:#94a3b8;">Democratizing AI diagnostics for grassroots healthcare</p>
+        </div>
+        <div class="pillar-card">
+            <div class="icon">🧠</div>
+            <h3>医疗工作者自我认知</h3>
+            <p>帮助医疗从业者发现自己的独特工作模式，包括神经多样性优势，找到属于自己的职业路径。</p>
+            <p style="margin-top:0.5rem;font-size:0.8rem;color:#94a3b8;">Empowering healthcare workers through self-discovery</p>
+        </div>
+        <div class="pillar-card">
+            <div class="icon">📊</div>
+            <h3><a href="quantify.html" style="color:inherit;text-decoration:none">量化万物</a></h3>
+            <p><a href="quantify.html" style="color:inherit">用数据与量化思维理解世界：从金融市场到传统玄学，从健康指标到人类行为。当一切皆可量化，真相便不再依赖信仰。</a></p>
+            <p style="margin-top:0.5rem;font-size:0.8rem;color:#94a3b8;">Quantifying everything</p>
+        </div>
+        <div class="pillar-card">
+            <div class="icon">∞</div>
+            <h3>跨界融合实验室</h3>
+            <p>医学×AI×量化×玄学的交叉地带，是创新最密集的区域。我们相信：最深的洞察，永远诞生在学科的边界上。</p>
+            <p style="margin-top:0.5rem;font-size:0.8rem;color:#94a3b8;">Where disciplines collide, breakthroughs are born</p>
+        </div>
+    </div>
+</section>
+<section class="values" id="values">
+    <h2>我们的理念</h2>
+    <div class="value-list">
+        <div class="value-item">
+            <h3>🌊 流动优于囤积</h3>
+            <p>知识和资源应该流向最需要的地方。我们不囤积能力，我们放大它、传递它。</p>
+        </div>
+        <div class="value-item">
+            <h3>🔬 真实是最强护城河</h3>
+            <p>在数据和AI的时代，可验证的真实分析是不可伪造的信誉资产。</p>
+        </div>
+        <div class="value-item">
+            <h3>🌱 公益写进基因</h3>
+            <p>我们是社会企业：核心服务对基层免费，盈余反哺公益，慈善不是事后捐赠，是设计之初的选择。</p>
+        </div>
+        <div class="value-item">
+            <h3>⚡ 每个人的独特性都是超能力</h3>
+            <p>不同的思维模式不是缺陷，是未被释放的潜力。我们帮助每个人找到自己的法则。</p>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section" id="contact">
+    <h2>一起重新定义可能</h2>
+    <p>如果你也是对AI充满好奇的医疗工作者，或者你想让科技真正帮到需要的人 — 加入我们。</p>
+    <a href="mailto:hello@docai.life" class="cta-btn">联系我们</a>
+</section>
+
+<footer>
+    <p>© 2026 DocAI Lab — 以技术为器，以善意为心</p>
+    <p style="margin-top:0.3rem;">Tech as tool, kindness as compass.</p>
+</footer>
+
+<script>
+const T = {
+zh: {
+    title: 'DocAI Lab — 重新定义AI时代的医生',
+    hero: '重新定义 <span class="highlight">AI时代</span> 的医生',
+    heroSub: '让每一位医疗工作者用AI放大自己的独特价值，从手术台到数据、从临床到创造。',
+    heroSubEn: 'Redefining what doctors can do in the age of AI — empowering every healthcare professional to amplify their unique value.',
+    cta1: '加入社区', cta2: '了解更多',
+    nav: ['关于','方向','理念','加入'],
+    about: '关于创始人',
+    bio: '<strong>Andrea Chan, MD</strong><br>医学博士<br><br>从手术台走向数据科学：专注于<strong>多组学数据分析</strong>、<strong>医疗AI应用</strong>和<strong>临床研究方法论</strong>。<br><br>亲历从传统医学到AI时代的完整转型路径 — 不是转行，是<strong>扩展医生这个身份的边界</strong>。',
+    pillars: '五大方向',
+    cards: [
+        {t:'医学科研AI工具化',d:'把多组学数据分析、文献综述、统计分析的流程AI化，让研究者10倍速产出科研成果。'},
+        {t:'基层医疗AI赋能',d:'把三甲医院的AI诊断能力，用最简单的方式给到基层医院和乡镇卫生院。'},
+        {t:'医疗工作者自我认知',d:'帮助医疗从业者发现自己的独特工作模式，包括神经多样性优势，找到属于自己的职业路径。'},
+        {t:'量化万物',d:'用数据与量化思维理解世界：从金融市场到传统玄学，从健康指标到人类行为。当一切皆可量化，真相便不再依赖信仰。'},
+        {t:'跨界融合实验室',d:'医学×AI×量化×玄学的交叉地带，是创新最密集的区域。我们相信：最深的洞察，永远诞生在学科的边界上。'}
+    ],
+    vals: '我们的理念',
+    v: [
+        {t:'🌊 流动优于囤积',d:'知识和资源应该流向最需要的地方。我们不囤积能力，我们放大它、传递它。'},
+        {t:'🔬 真实是最强护城河',d:'在数据和AI的时代，可验证的真实分析是不可伪造的信誉资产。'},
+        {t:'🌱 公益写进基因',d:'我们是社会企业：核心服务对基层免费，盈余反哺公益，慈善不是事后捐赠，是设计之初的选择。'},
+        {t:'⚡ 每个人的独特性都是超能力',d:'不同的思维模式不是缺陷，是未被释放的潜力。我们帮助每个人找到自己的法则。'}
+    ],
+    ctaT: '一起重新定义可能', ctaD: '如果你也是对AI充满好奇的医疗工作者，或者你想让科技真正帮到需要的人 — 加入我们。', ctaB: '联系我们',
+    foot: '© 2026 DocAI Lab — 以技术为器，以善意为心', foot2: 'Tech as tool, kindness as compass.'
+},
+en: {
+    title: 'DocAI Lab — Redefining Doctors in the AI Era',
+    hero: 'Redefining Doctors in the <span class="highlight">AI Era</span>',
+    heroSub: 'Empowering every healthcare professional to amplify their unique value with AI — from the operating room to data science.',
+    heroSubEn: '让每一位医疗工作者用AI放大自己的独特价值，从手术台到数据、从临床到创造。',
+    cta1: 'Join Community', cta2: 'Learn More',
+    nav: ['About','Pillars','Philosophy','Join'],
+    about: 'About the Founder',
+    bio: '<strong>Andrea Chan, MD</strong><br>Doctor of Medicine<br><br>From the operating room to data science: specializing in <strong>multi-omics data analysis</strong>, <strong>healthcare AI applications</strong>, and <strong>clinical research methodology</strong>.<br><br>Having navigated the complete transition from traditional medicine to the AI era — not a career change, but <strong>expanding the boundaries of what it means to be a doctor</strong>.',
+    pillars: 'Five Pillars',
+    cards: [
+        {t:'AI-Powered Medical Research',d:'Transforming multi-omics analysis, literature review, and statistical workflows with AI — enabling researchers to produce 10x faster.'},
+        {t:'Grassroots Healthcare AI',d:'Delivering top-tier hospital AI diagnostic capabilities to community and rural clinics in the simplest way possible.'},
+        {t:'Healthcare Worker Self-Discovery',d:'Helping medical professionals discover their unique working patterns, including neurodiversity strengths, to find their own career path.'},
+        {t:'Quantifying Everything',d:'Understanding the world through data and quantitative thinking: from financial markets to ancient wisdom, from health metrics to human behavior.'},
+        {t:'Cross-Discipline Lab',d:'Where medicine × AI × quantification × traditional wisdom intersect — the densest zone of innovation. The deepest insights are always born at the boundaries.'}
+    ],
+    vals: 'Our Philosophy',
+    v: [
+        {t:'🌊 Flow Over Hoarding',d:'Knowledge and resources should flow to where they\'re needed most. We don\'t hoard capability — we amplify and distribute it.'},
+        {t:'🔬 Truth as Moat',d:'In the age of data and AI, verifiable honest analysis is an unforgeable trust asset.'},
+        {t:'🌱 Charity by Design',d:'We are a social enterprise: core services free for grassroots, surplus reinvested. Charity is not an afterthought — it\'s in our DNA.'},
+        {t:'⚡ Uniqueness is Superpower',d:'Different thinking patterns are not deficits — they\'re untapped potential. We help everyone find their own rules.'}
+    ],
+    ctaT: 'Let\'s Redefine Possibility Together', ctaD: 'If you\'re a healthcare worker curious about AI, or you want technology to truly help those in need — join us.', ctaB: 'Contact Us',
+    foot: '© 2026 DocAI Lab — Tech as tool, kindness as compass', foot2: ''
+}
+
+};
+
+function switchLang(lang) {
+    const t = T[lang];
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    document.querySelector(`.lang-btn[onclick*="'${lang}'"]`).classList.add('active');
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.title = t.title;
+    
+    // Hero
+    document.querySelector('.hero h1').innerHTML = t.hero;
+    document.querySelector('.hero .subtitle').textContent = t.heroSub;
+    document.querySelector('.hero .subtitle-en').textContent = t.heroSubEn;
+    document.querySelector('.hero .cta-btn').textContent = t.cta1;
+    document.querySelector('.hero .cta-btn.secondary').textContent = t.cta2;
+    
+    // Nav
+    document.querySelectorAll('nav ul li a').forEach((a,i) => { if(i<4) a.textContent = t.nav[i]; });
+    
+    // About
+    document.querySelector('.about h2').textContent = t.about;
+    document.querySelector('.about .bio').innerHTML = t.bio;
+    
+    // Pillars
+    document.querySelector('.pillars h2').textContent = t.pillars;
+    document.querySelectorAll('.pillar-card').forEach((card, i) => {
+        if(t.cards[i]) {
+            const h3 = card.querySelector('h3');
+            if(h3.querySelector('a')) h3.querySelector('a').textContent = t.cards[i].t;
+            else h3.textContent = t.cards[i].t;
+            const mainP = card.querySelectorAll('p')[0];
+            if(mainP.querySelector('a')) mainP.querySelector('a').textContent = t.cards[i].d;
+            else mainP.textContent = t.cards[i].d;
+            const sub = card.querySelectorAll('p')[1];
+            if(sub) sub.textContent = '';
+        }
+    });
+    
+    // Values
+    document.querySelector('.values h2').textContent = t.vals;
+    document.querySelectorAll('.value-item').forEach((v, i) => {
+        if(t.v[i]) {
+            v.querySelector('h3').textContent = t.v[i].t;
+            v.querySelector('p').textContent = t.v[i].d;
+        }
+    });
+    
+    // CTA
+    document.querySelector('.cta-section h2').textContent = t.ctaT;
+    document.querySelector('.cta-section p').textContent = t.ctaD;
+    document.querySelector('.cta-section .cta-btn').textContent = t.ctaB;
+    
+    // Footer
+    document.querySelector('footer').innerHTML = '<p>'+t.foot+'</p>'+(t.foot2?'<p style="margin-top:0.3rem">'+t.foot2+'</p>':'');
+}
+switchLang('zh');
+
+
+// Particles
+(function(){
+    const c = document.getElementById('particles');
+    if(!c) return;
+    for(let i=0;i<30;i++){
+        const p = document.createElement('div');
+        p.className='particle';
+        p.style.left = Math.random()*100+'%';
+        p.style.animationDuration = (6+Math.random()*10)+'s';
+        p.style.animationDelay = Math.random()*10+'s';
+        p.style.width = p.style.height = (2+Math.random()*3)+'px';
+        c.appendChild(p);
+    }
+})();
+</script>
+</html>
